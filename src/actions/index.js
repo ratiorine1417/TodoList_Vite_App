@@ -1,0 +1,23 @@
+import axios from "axios";
+
+
+const BASE_URL = import.meta.env.VITE_API_URL;
+const apiURl = `${BASE_URL}/todos`;
+
+//Action type 정의
+export const FETCH_TODOS = "FETCH_TODOS";
+
+//TodoList Action 함수
+export const fetchAllTodos = () => {
+    return (dispatch) => {
+        axios.get(apiURl) //Promise
+            .then(res => dispatch({
+                type: FETCH_TODOS,
+                payload: res.data
+            }))
+            .catch(error => {
+                console.log(error);
+                throw error;
+            });
+    }
+}
